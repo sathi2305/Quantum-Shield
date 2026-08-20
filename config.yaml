@@ -1,0 +1,32 @@
+# Next-Gen Quantum Shield — configuration
+
+traffic:
+  num_flows: 300
+  attack_ratio: 0.10          # fraction of flows injected as malicious
+  random_seed: 42
+
+detector:
+  contamination: 0.10         # expected proportion of anomalies (Isolation Forest)
+  n_estimators: 200
+  random_state: 42
+  alert_threshold: 0.0        # decision_function < threshold => anomaly
+
+orchestrator:
+  severity_bands:
+    low: 0.0
+    medium: 0.15
+    high: 0.30
+    critical: 0.50
+  actions:
+    low: alert_soc
+    medium: throttle_source
+    high: block_ip
+    critical: isolate_host
+
+pqc:
+  kem_algorithm: ML-KEM-768
+  sig_algorithm: ML-DSA-65
+
+logging:
+  audit_log_path: logs/audit_log.jsonl
+  level: INFO

@@ -1,0 +1,9 @@
+numpy>=1.26
+pandas>=2.2
+scikit-learn>=1.4
+kyber-py>=1.0
+dilithium-py>=1.0
+pycryptodome>=3.20
+pyyaml>=6.0
+rich>=13.7
+pytest>=8.0
